@@ -1,0 +1,11 @@
+Un proceso recién compilado es lanzado por el usuario. Durante su vida ocurren los siguientes eventos en orden:
+
+ 1. El SO lo admite en memoria principal. Nuevo -> Listo
+ 2. El planificador le asigna la CPU. Listo -> ejecucion
+ 3. El proceso solicita leer un archivo del disco duro. ejecucion -> bloqueado
+ 4. El disco duro termina la lectura y avisa al SO mediante una interrupción. bloqueado -> listo
+
+Lo mas posible es que se este ejecutando otro proceso, pasando asi a la cola
+
+ 5. El planificador le vuelve a dar la CPU, pero se agota su quantum de tiempo antes de acabar. ejecucion -> listo
+ 6. Finalmente recupera la CPU y ejecuta return 0;. ejecucion -> finalizado

@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="procesos">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/ProcessBuilder.zip!/" />
+      <root url="jar://$PROJECT_DIR$/repaso.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
