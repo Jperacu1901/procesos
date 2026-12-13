@@ -40,7 +40,7 @@ public class ejercicio5 {
             System.out.println("Proceso finalizado con codigo: " + codigoSalida);
 
         } catch (IOException | InterruptedException e) {
-            System.err.println("ERROR");
+            System.err.println("Error");
         }
     }
 }

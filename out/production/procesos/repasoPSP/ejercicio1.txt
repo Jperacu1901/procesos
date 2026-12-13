@@ -1,0 +1,29 @@
+Apartado 1
+
+Cuando un proceso crea multiples hilos, viven dentro del mismo espacio del proceso, pero cada uno necesita mantener su propio estado de ejecucion independiente
+
+- Comportadido por ambos hilos:
+    - Memoria dinamica: Como el array que ha reservado el proceso, todos los hilos acceden a los mismos objetos en Memoria
+    - Codigo ejecutable: Las instrucciones del programa cargadas en memoria son las mismas para los hilos
+    - Descriptores de archivos abiertos: Si el proceso abre el fichero de texto, cualquier hilo dentro de ese proceso tiene acceso para leer o escribir
+
+- Privados de cada hilo:
+    - Contador de programa: Cada hilo puede estar ejecutando una linea de codigo diferente en un momento dado
+    - Pila de ejecucion: Cada hilo realiza sus propias llamadas y guarda sus propias variables locales
+    - Registros de CPU: Cuando el planificador cambia de un hilo a otro, debe guardar las variables con los que trabajaba en cada hilo.
+
+Apartado 2
+
+cobegin
+  Hilo 1: for (i = 0; i < 3; i++) x = x + 1;
+  Hilo 2: for (j = 0; j < 3; j++) x = x + 1;
+coend
+
+¿Por que puede ser x distinto de 6?
+
+    La operacion se divide en 3 pasos:
+        primero lee el valor actual de x desde la memoria
+        segundo le suma 1 al valor en el Registros
+        tercero escribe el nuevo valor en memoria
+    
+    Al ejecutarse sin sincronizacion se produce una condicion de carrera, donde ambos hilos pueden leer el valor antiguo de X antes de que otro lo lea, significando que todo cambio realizado seria inutil.
